@@ -4,7 +4,7 @@ Sales grew by 52% in two years, but profit fell in 2026. In this project I use S
 
 **Tools:** SQL Server (T-SQL), PowerPoint
 
-![Sales and profit by year](images/sales_and_profit.png)
+![Sales and profit by year](sales_and_profit.png)
 
 ## Main findings
 
@@ -23,7 +23,7 @@ Sales grew by 52% in two years, but profit fell in 2026. In this project I use S
 
 After product cost and delivery, 15.2% of orders in 2026 lose money. In 2024 it was 4.8%. In the same period the average discount grew from 2.7% to 7.9%.
 
-![Discounts and orders that lose money](images/discounts_and_losses.png)
+![Discounts and orders that lose money](discounts_and_losses.png)
 
 ## My recommendations
 
@@ -53,11 +53,11 @@ After product cost and delivery, 15.2% of orders in 2026 lose money. In 2024 it 
 
 ## Files
 
-- `sql/01_load_data.sql` - creates the database and loads the data
-- `sql/02_analysis.sql` - my queries
-- `presentation/` - slides and a short video, made with the help of AI
+- `01_load_data.sql` - creates the database and loads the data
+- `02_analysis.sql` - my queries
+- `online_shop_presentation.pptx` and `online_shop_video.mp4` - slides and a short video, made with the help of AI
 
 ## How to run
 
-1. Open `sql/01_load_data.sql` in SQL Server Management Studio and press F5.
-2. Open `sql/02_analysis.sql` and run the queries one by one.
+1. Open `01_load_data.sql` in SQL Server Management Studio and press F5.
+2. Open `02_analysis.sql` and run the queries one by one.
