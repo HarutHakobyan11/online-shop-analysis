@@ -10,8 +10,6 @@ Sales grew by 52% in two years, but profit fell in 2026. In this project I use S
 - [Download the PowerPoint file](https://github.com/HarutHakobyan11/online-shop-analysis/raw/main/online_shop_presentation.pptx)
 - [Download the video with sound (1 minute)](https://github.com/HarutHakobyan11/online-shop-analysis/raw/main/online_shop_video.mp4)
 
-![Short video about the project](online_shop_video.gif)
-
 ![Sales and profit by year](sales_and_profit.png)
 
 ## Main findings
@@ -63,7 +61,7 @@ After product cost and delivery, 15.2% of orders in 2026 lose money. In 2024 it 
 
 - `01_load_data.sql` - creates the database and loads the data
 - `02_analysis.sql` - my queries
-- `online_shop_presentation` (PDF and PowerPoint) and `online_shop_video` (GIF and MP4) - slides and a short video, made with the help of AI
+- `online_shop_presentation` (PDF and PowerPoint) and `online_shop_video.mp4` - slides and a short video, made with the help of AI
 
 ## How to run
 
