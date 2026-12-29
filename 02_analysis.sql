@@ -1,10 +1,5 @@
-﻿-- ONLINE SHOP ANALYSIS (SQL Server)
--- Run 01_load_data.sql first.
 
-USE online_shop;
-GO
-
--- ===== 1. DATA CLEANING =====
+--  1. DATA CLEANING 
 
 -- Payment methods are written in different ways: card, CARD, ' Card'
 SELECT
@@ -54,7 +49,7 @@ JOIN dbo.deliveries AS d
     ON o.order_id = d.order_id
 WHERE o.status = 'Delivered';
 
--- ===== 2. IS THE SHOP GROWING? =====
+--  2. IS THE SHOP GROWING?
 -- 2026 has no December, so every year is January - November.
 SELECT
     YEAR(o.order_date) AS order_year,
@@ -68,7 +63,7 @@ WHERE o.status <> 'Cancelled'
 GROUP BY YEAR(o.order_date)
 ORDER BY order_year;
 
--- ===== 3. IS PROFIT GROWING TOO? =====
+-- 3. IS PROFIT GROWING TOO? 
 SELECT
     YEAR(o.order_date) AS order_year,
     CAST(SUM(oi.price * oi.quantity * (1 - oi.discount_percent / 100.0)
@@ -86,7 +81,7 @@ WHERE o.status <> 'Cancelled'
 GROUP BY YEAR(o.order_date)
 ORDER BY order_year;
 
--- ===== 4. WHICH CATEGORIES EARN THE MOST? =====
+--  4. WHICH CATEGORIES EARN THE MOST? 
 SELECT
     c.category_name,
     CAST(SUM(oi.quantity * oi.price * (1 - oi.discount_percent / 100.0)) AS DECIMAL(12,1)) AS sales,
@@ -106,7 +101,7 @@ WHERE o.status <> 'Cancelled'
 GROUP BY c.category_name
 ORDER BY sales DESC;
 
--- ===== 5. WHICH BRAND IS RETURNED MOST OFTEN, AND WHY? =====
+--  5. WHICH BRAND IS RETURNED MOST OFTEN, AND WHY? 
 SELECT
     b.brand_name,
     COUNT(*) AS items_sold,
@@ -137,7 +132,7 @@ WHERE b.brand_name = 'Veltrix'
 GROUP BY r.reason
 ORDER BY return_count DESC;
 
--- ===== 6. WHICH COURIER IS LATE, AND DOES IT HURT? =====
+-- 6. WHICH COURIER IS LATE, AND DOES IT HURT? 
 SELECT
     c.courier_name,
     COUNT(*) AS delivery_count,
@@ -159,7 +154,7 @@ JOIN dbo.reviews AS r
 WHERE d.delivered_date IS NOT NULL
 GROUP BY CASE WHEN d.delivered_date > d.promised_date THEN 'late' ELSE 'on time' END;
 
--- ===== 7. WHICH ADS ARE TOO EXPENSIVE? =====
+--  7. WHICH ADS ARE TOO EXPENSIVE? 
 WITH new_customers AS (
     SELECT channel_id, COUNT(*) AS customer_count
     FROM dbo.customers
@@ -181,7 +176,7 @@ JOIN ad_money AS a
     ON a.channel_id = ch.channel_id
 ORDER BY cost_per_customer DESC;
 
--- ===== 8. DO CUSTOMERS COME BACK AFTER A LATE FIRST DELIVERY? =====
+--  8. DO CUSTOMERS COME BACK AFTER A LATE FIRST DELIVERY? 
 -- Only first orders before June 2026, so everyone had time to come back.
 WITH numbered AS (
     SELECT
